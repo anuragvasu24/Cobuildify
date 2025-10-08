@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cobuildify - A platform connecting project contributors with developers for collaboration">
+    <title>Cobuildify - Collaborate & Build Together</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION BAR ===== */
+        nav {
+            background-color: #001f3f;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 31, 63, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background-color: #ffffff;
+            color: #001f3f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .nav-btn:focus {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #001f3f 0%, #003d7a 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ===== FORM SECTION ===== */
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 31, 63, 0.1);
+        }
+
+        .form-section h2 {
+            color: #001f3f;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #001f3f;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #001f3f;
+            box-shadow: 0 0 0 3px rgba(0, 31, 63, 0.1);
+        }
+
+        /* Input validation states */
+        input.invalid, textarea.invalid {
+            border-color: #dc3545;
+        }
+
+        input.valid, textarea.valid {
+            border-color: #28a745;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            max-height: 300px;
+        }
+
+        .char-count {
+            font-size: 0.85rem;
+            color: #666;
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+
+        .char-count.warning {
+            color: #ff9800;
+            font-weight: 600;
+        }
+
+        .char-count.limit {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            background-color: #001f3f;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto 0;
+            pointer-events: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #003d7a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 31, 63, 0.3);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: scale(0.98);
+            animation: bounce 0.3s ease;
+        }
+
+        .submit-btn:focus {
+            outline: 3px solid rgba(0, 31, 63, 0.3);
+            outline-offset: 2px;
+        }
+
+        .submit-btn:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(0.98); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects-section {
+            margin-top: 3rem;
+        }
+
+        .projects-section h2 {
+            color: #001f3f;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 31, 63, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 31, 63, 0.2);
+            border-color: #001f3f;
+        }
+
+        .project-title {
+            color: #001f3f;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .project-description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            max-height: 150px;
+            overflow-y: auto;
+            flex-grow: 1;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+
+        /* Custom scrollbar for project descriptions */
+        .project-description::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .project-description::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .project-description::-webkit-scrollbar-thumb {
+            background: #001f3f;
+            border-radius: 10px;
+        }
+
+        .project-description::-webkit-scrollbar-thumb:hover {
+            background: #003d7a;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            align-self: flex-end;
+            margin-top: 0.8rem;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .delete-btn:active {
+            transform: scale(0.95);
+        }
+
+
+        .github-btn {
+            background-color: #001f3f;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .github-btn:hover {
+            background-color: #003d7a;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 31, 63, 0.3);
+        }
+
+        .github-btn:active {
+            animation: pulse 0.3s ease;
+        }
+
+        .github-btn:focus {
+            outline: 3px solid rgba(0, 31, 63, 0.3);
+            outline-offset: 2px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1.05); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .no-projects {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            padding: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        /* ===== ALERT/TOAST NOTIFICATIONS ===== */
+        .alert {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: #001f3f;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 31, 63, 0.3);
+            animation: slideIn 0.3s ease;
+            z-index: 2000;
+            max-width: 400px;
+            font-weight: 500;
+        }
+
+        .alert.error {
+            background-color: #dc3545;
+        }
+
+        .alert.success {
+            background-color: #28a745;
+        }
+
+        .alert.warning {
+            background-color: #ff9800;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+
+            .alert {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Cobuildify</div>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="navigateToSection('form')" aria-label="Navigate to project submission form">List a Project</button>
+            <button class="nav-btn" onclick="navigateToSection('projects')" aria-label="View all listed projects">View All Projects</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to Cobuildify</h1>
+        <p>Where Ideas Meet Developers - Collaborate, Build, and Grow Together</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Project Submission Form -->
+        <div id="formSection" class="form-section">
+            <h2>List Your Project Idea</h2>
+            <form id="projectForm" novalidate>
+                <div class="form-group">
+                    <label for="projectTitle">Project Title <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="projectTitle" 
+                        name="projectTitle"
+                        maxlength="100" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="titleCount titleError"
+                        placeholder="Enter a descriptive project title">
+                    <div class="char-count" id="titleCount" aria-live="polite"><span id="titleCountValue">0</span>/100</div>
+                    <div class="error-message" id="titleError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDescription">Project Description <span class="required">*</span></label>
+                    <textarea 
+                        id="projectDescription" 
+                        name="projectDescription"
+                        maxlength="1000" 
+                        required
+                        aria-required="true"
+                        aria-describedby="descCount descError"
+                        placeholder="Describe your project idea, goals, and what kind of collaboration you're looking for"></textarea>
+                    <div class="char-count" id="descCount" aria-live="polite"><span id="descCountValue">0</span>/1000</div>
+                    <div class="error-message" id="descError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="githubLink">GitHub Repository Link <span class="required">*</span></label>
+                    <input 
+                        type="url" 
+                        id="githubLink" 
+                        name="githubLink"
+                        required
+                        aria-required="true"
+                        aria-describedby="githubError"
+                        placeholder="https://github.com/username/repository"
+                        pattern="https://github\.com/.+">
+                    <div class="error-message" id="githubError" role="alert"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Project</button>
+            </form>
+        </div>
+
+        <!-- Projects Display Section -->
+        <div id="projectsSection" class="projects-section">
+            <h2>Explore Projects</h2>
+            <div id="projectsGrid" class="projects-grid">
+                <div class="no-projects">No projects listed yet. Be the first to share your idea!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        'use strict';
+
+        // ===== APPLICATION STATE =====
+        const appState = {
+            projects: [],
+            usedGithubLinks: new Set(),
+            isSubmitting: false
+        };
+
+        // ===== CONSTANTS =====
+        const CONSTANTS = {
+            MAX_TITLE_LENGTH: 100,
+            MAX_DESCRIPTION_LENGTH: 1000,
+            TITLE_WARNING_THRESHOLD: 80,
+            DESC_WARNING_THRESHOLD: 900,
+            GITHUB_URL_PATTERN: /^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/,
+            ALERT_DURATION: 4000,
+            SCROLL_BEHAVIOR: 'smooth'
+        };
+
+        const ERROR_MESSAGES = {
+            TITLE_REQUIRED: 'Project title is required.',
+            TITLE_TOO_SHORT: 'Project title must be at least 5 characters long.',
+            DESCRIPTION_REQUIRED: 'Project description is required.',
+            DESCRIPTION_TOO_SHORT: 'Project description must be at least 20 characters long.',
+            GITHUB_REQUIRED: 'GitHub repository link is required.',
+            GITHUB_INVALID: 'Please enter a valid GitHub repository URL (e.g., https://github.com/username/repo).',
+            GITHUB_DUPLICATE: 'This GitHub repository has already been listed. Please use a different repository.',
+            GITHUB_OPEN_ERROR: 'Unable to open GitHub link. Please check your connection and try again.',
+            SUBMISSION_ERROR: 'An error occurred while submitting your project. Please try again.'
+        };
+
+        // ===== DOM ELEMENTS =====
+        const domElements = {
+            projectForm: document.getElementById('projectForm'),
+            projectTitle: document.getElementById('projectTitle'),
+            projectDescription: document.getElementById('projectDescription'),
+            githubLink: document.getElementById('githubLink'),
+            submitBtn: document.getElementById('submitBtn'),
+            projectsGrid: document.getElementById('projectsGrid'),
+            projectsSection: document.getElementById('projectsSection'),
+            formSection: document.getElementById('formSection'),
+            titleCountValue: document.getElementById('titleCountValue'),
+            descCountValue: document.getElementById('descCountValue'),
+            titleCount: document.getElementById('titleCount'),
+            descCount: document.getElementById('descCount'),
+            titleError: document.getElementById('titleError'),
+            descError: document.getElementById('descError'),
+            githubError: document.getElementById('githubError')
+        };
+
+        // ===== UTILITY FUNCTIONS =====
+        
+        /**
+         * Escapes HTML special characters to prevent XSS attacks
+         * @param {string} text - Text to escape
+         * @returns {string} - Escaped text
+         */
+        function escapeHtml(text) {
+            const htmlEscapeMap = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;',
+                '/': '&#x2F;'
+            };
+            return String(text).replace(/[&<>"'/]/g, char => htmlEscapeMap[char]);
+        }
+
+        /**
+         * Displays an alert notification to the user
+         * @param {string} message - Message to display
+         * @param {string} type - Alert type (error, success, warning)
+         */
+        function showAlert(message, type = 'error') {
+            // Remove existing alert if present
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => existingAlert.remove(), 300);
+            }
+
+            // Create new alert
+            const alertElement = document.createElement('div');
+            alertElement.className = `alert ${type}`;
+            alertElement.textContent = message;
+            alertElement.setAttribute('role', 'alert');
+            alertElement.setAttribute('aria-live', 'assertive');
+            
+            document.body.appendChild(alertElement);
+
+            // Auto-remove alert after duration
+            setTimeout(() => {
+                if (alertElement.parentNode) {
+                    alertElement.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => alertElement.remove(), 300);
+                }
+            }, CONSTANTS.ALERT_DURATION);
+        }
+
+        /**
+         * Validates if a URL is a proper GitHub repository link
+         * @param {string} url - URL to validate
+         * @returns {boolean} - True if valid GitHub URL
+         */
+        function isValidGithubUrl(url) {
+            if (!url || typeof url !== 'string') return false;
+            
+            try {
+                const urlObject = new URL(url.trim());
+                return urlObject.hostname === 'github.com' && 
+                       urlObject.pathname.split('/').filter(Boolean).length >= 2;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        /**
+         * Validates a single form field
+         * @param {HTMLElement} field - Form field to validate
+         * @param {HTMLElement} errorElement - Error message element
+         * @returns {boolean} - True if field is valid
+         */
+        function validateField(field, errorElement) {
+            const fieldValue = field.value.trim();
+            const fieldName = field.name;
+            let errorMessage = '';
+            let isValid = true;
+
+            // Clear previous validation state
+            field.classList.remove('invalid', 'valid');
+            errorElement.classList.remove('show');
+
+            switch (fieldName) {
+                case 'projectTitle':
+                    if (!fieldValue) {
+                        errorMessage = ERROR_MESSAGES.TITLE_REQUIRED;
+                        isValid = false;
+                    } else if (fieldValue.length < 5) {
+                        errorMessage = ERROR_MESSAGES.TITLE_TOO_SHORT;
+                        isValid = false;
+                    }
+                    break;
+
+                case 'projectDescription':
+                    if (!fieldValue) {
+                        errorMessage = ERROR_MESSAGES.DESCRIPTION_REQUIRED;
+                        isValid = false;
+                    } else if (fieldValue.length < 20) {
+                        errorMessage = ERROR_MESSAGES.DESCRIPTION_TOO_SHORT;
+                        isValid = false;
+                    }
+                    break;
+
+                case 'githubLink':
+                    if (!fieldValue) {
+                        errorMessage = ERROR_MESSAGES.GITHUB_REQUIRED;
+                        isValid = false;
+                    } else if (!isValidGithubUrl(fieldValue)) {
+                        errorMessage = ERROR_MESSAGES.GITHUB_INVALID;
+                        isValid = false;
+                    } else if (appState.usedGithubLinks.has(fieldValue)) {
+                        errorMessage = ERROR_MESSAGES.GITHUB_DUPLICATE;
+                        isValid = false;
+                    }
+                    break;
+            }
+
+            // Update UI based on validation result
+            if (!isValid) {
+                field.classList.add('invalid');
+                errorElement.textContent = errorMessage;
+                errorElement.classList.add('show');
+            } else if (fieldValue) {
+                field.classList.add('valid');
+            }
+
+            return isValid;
+        }
+
+        /**
+         * Validates the entire form
+         * @returns {boolean} - True if all fields are valid
+         */
+        function validateForm() {
+            const titleValid = validateField(domElements.projectTitle, domElements.titleError);
+            const descValid = validateField(domElements.projectDescription, domElements.descError);
+            const githubValid = validateField(domElements.githubLink, domElements.githubError);
+
+            return titleValid && descValid && githubValid;
+        }
+
+        /**
+         * Updates character count display with visual feedback
+         * @param {HTMLElement} input - Input element
+         * @param {HTMLElement} countElement - Count display element
+         * @param {HTMLElement} countValueElement - Count value element
+         * @param {number} maxLength - Maximum allowed length
+         * @param {number} warningThreshold - Threshold for warning state
+         */
+        function updateCharacterCount(input, countElement, countValueElement, maxLength, warningThreshold) {
+            const currentLength = input.value.length;
+            countValueElement.textContent = currentLength;
+
+            // Visual feedback based on character count
+            countElement.classList.remove('warning', 'limit');
+            if (currentLength >= maxLength) {
+                countElement.classList.add('limit');
+            } else if (currentLength >= warningThreshold) {
+                countElement.classList.add('warning');
+            }
+        }
+
+        /**
+         * Renders all projects to the DOM
+         */
+        function renderProjects() {
+            const grid = domElements.projectsGrid;
+
+            // Display message if no projects exist
+            if (appState.projects.length === 0) {
+                grid.innerHTML = '<div class="no-projects">No projects listed yet. Be the first to share your idea!</div>';
+                return;
+            }
+
+            // Generate project cards
+            grid.innerHTML = appState.projects
+                .map(project => `
+                    <div class="project-card" role="article" aria-label="Project: ${escapeHtml(project.title)}" data-id="${project.id}">
+                        <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                        <div class="project-description">${escapeHtml(project.description)}</div>
+                        <button 
+                            class="github-btn" 
+                            onclick="openGithubRepository('${escapeHtml(project.githubLink)}')"
+                            aria-label="View ${escapeHtml(project.title)} on GitHub">
+                            View on GitHub
+                        </button>
+                        <button 
+                            class="delete-btn"
+                            onclick="deleteProject(${project.id})"
+                            aria-label="Delete ${escapeHtml(project.title)}">
+                            Delete
+                        </button>
+                    </div>
+                `).join('');
+        }
+
+
+        /**
+             * Deletes a project by its ID
+             * @param {number} projectId - Unique project ID
+             */
+            function deleteProject(projectId) {
+                const confirmDelete = confirm("Are you sure you want to delete this project?");
+                if (!confirmDelete) return;
+
+                const index = appState.projects.findIndex(p => p.id === projectId);
+                if (index !== -1) {
+                    const [deletedProject] = appState.projects.splice(index, 1);
+                    appState.usedGithubLinks.delete(deletedProject.githubLink);
+                    renderProjects();
+                    showAlert("Project deleted successfully.", "success");
+                }
+            }
+
+
+
+        /**
+         * Opens GitHub repository in new tab with error handling
+         * @param {string} repositoryUrl - GitHub repository URL
+         */
+        function openGithubRepository(repositoryUrl) {
+            try {
+                const newWindow = window.open(repositoryUrl, '_blank', 'noopener,noreferrer');
+                
+                // Check if popup was blocked
+                if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                    showAlert('Popup blocked. Please allow popups for this site or copy the link manually.', 'warning');
+                }
+            } catch (error) {
+                console.error('Error opening GitHub link:', error);
+                showAlert(ERROR_MESSAGES.GITHUB_OPEN_ERROR, 'error');
+            }
+        }
+
+        /**
+         * Scrolls to a specific section smoothly
+         * @param {string} sectionId - ID of section to scroll to
+         */
+        function navigateToSection(sectionId) {
+            const targetSection = sectionId === 'form' ? domElements.formSection : domElements.projectsSection;
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({ 
+                    behavior: CONSTANTS.SCROLL_BEHAVIOR,
+                    block: 'start'
+                });
+            }
+        }
+
+        /**
+         * Resets form to initial state
+         */
+        function resetForm() {
+            domElements.projectForm.reset();
+            domElements.titleCountValue.textContent = '0';
+            domElements.descCountValue.textContent = '0';
+            
+            // Clear validation states
+            [domElements.projectTitle, domElements.projectDescription, domElements.githubLink].forEach(field => {
+                field.classList.remove('invalid', 'valid');
+            });
+            
+            // Clear error messages
+            [domElements.titleError, domElements.descError, domElements.githubError].forEach(errorElement => {
+                errorElement.classList.remove('show');
+            });
+
+            // Clear character count warnings
+            [domElements.titleCount, domElements.descCount].forEach(countElement => {
+                countElement.classList.remove('warning', 'limit');
+            });
+        }
+
+        /**
+         * Handles form submission
+         * @param {Event} event - Form submit event
+         */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Prevent duplicate submissions
+            if (appState.isSubmitting) {
+                return;
+            }
+
+            // Validate all form fields
+            if (!validateForm()) {
+                showAlert('Please fix the errors before submitting.', 'error');
+                return;
+            }
+
+            try {
+                appState.isSubmitting = true;
+                domElements.submitBtn.disabled = true;
+                domElements.submitBtn.textContent = 'Submitting...';
+
+                // Extract and sanitize form data
+                const projectData = {
+                    id: Date.now(),
+                    title: domElements.projectTitle.value.trim(),
+                    description: domElements.projectDescription.value.trim(),
+                    githubLink: domElements.githubLink.value.trim(),
+                    createdAt: new Date().toISOString()
+                };
+
+                // Add project to state
+                appState.projects.unshift(projectData); // Add to beginning for newest first
+                appState.usedGithubLinks.add(projectData.githubLink);
+
+                // Update UI
+                renderProjects();
+                resetForm();
+                
+                // Show success message
+                showAlert('Project submitted successfully! 🎉', 'success');
+
+                // Scroll to projects section
+                setTimeout(() => {
+                    navigateToSection('projects');
+                }, 100);
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                showAlert(ERROR_MESSAGES.SUBMISSION_ERROR, 'error');
+            } finally {
+                appState.isSubmitting = false;
+                domElements.submitBtn.disabled = false;
+                domElements.submitBtn.textContent = 'Submit Project';
+            }
+        }
+
+        // ===== EVENT LISTENERS =====
+
+        // Character count tracking for title
+        domElements.projectTitle.addEventListener('input', function() {
+            updateCharacterCount(
+                this,
+                domElements.titleCount,
+                domElements.titleCountValue,
+                CONSTANTS.MAX_TITLE_LENGTH,
+                CONSTANTS.TITLE_WARNING_THRESHOLD
+            );
+        });
+
+        // Character count tracking for description
+        domElements.projectDescription.addEventListener('input', function() {
+            updateCharacterCount(
+                this,
+                domElements.descCount,
+                domElements.descCountValue,
+                CONSTANTS.MAX_DESCRIPTION_LENGTH,
+                CONSTANTS.DESC_WARNING_THRESHOLD
+            );
+        });
+
+        // Real-time validation on blur
+        domElements.projectTitle.addEventListener('blur', function() {
+            if (this.value.trim()) {
+                validateField(this, domElements.titleError);
+            }
+        });
+
+        domElements.projectDescription.addEventListener('blur', function() {
+            if (this.value.trim()) {
+                validateField(this, domElements.descError);
+            }
+        });
+
+        domElements.githubLink.addEventListener('blur', function() {
+            if (this.value.trim()) {
+                validateField(this, domElements.githubError);
+            }
+        });
+
+        // Form submission handler
+        domElements.projectForm.addEventListener('submit', handleFormSubmit);
+
+        // Keyboard accessibility - Enter key on buttons
+        document.querySelectorAll('.nav-btn, .github-btn').forEach(button => {
+            button.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    this.click();
+                }
+            });
+        });
+
+        // ===== INITIALIZATION =====
+
+        /**
+         * Initializes the application on page load
+         */
+        function initializeApp() {
+            try {
+                // Render initial empty state
+                renderProjects();
+
+                // Set initial focus for accessibility
+                domElements.projectTitle.focus();
+
+                console.log('Cobuildify initialized successfully');
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showAlert('An error occurred while loading the application. Please refresh the page.', 'error');
+            }
+        }
+
+        // Initialize app when DOM is fully loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+
+        // Make openGithubRepository globally accessible for inline onclick handlers
+        window.openGithubRepository = openGithubRepository;
+        window.navigateToSection = navigateToSection;
+    </script>
+</body>
+</html>
